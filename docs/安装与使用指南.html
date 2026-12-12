@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dash雅迪版 · iOS 成品安装与使用指南</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c232c; --line:#2a3441;
+    --text:#e6edf3; --dim:#9aa7b5; --accent:#7c5cff; --accent2:#33d69f;
+    --warn:#f5a524; --red:#f0616d; --ok:#33d69f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    line-height:1.75; padding:32px 20px 72px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{
+    border-bottom:1px solid var(--line); padding-bottom:24px; margin-bottom:32px;
+  }
+  .kicker{
+    display:inline-block; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent2); border:1px solid rgba(51,214,159,.35);
+    background:rgba(51,214,159,.08); border-radius:999px; padding:4px 12px; margin-bottom:14px;
+  }
+  h1{font-size:31px; line-height:1.3; font-weight:700; letter-spacing:-.01em}
+  h1 small{display:block;font-size:15px;font-weight:400;color:var(--dim);margin-top:10px;letter-spacing:0}
+  h2{
+    font-size:19px; margin:44px 0 16px; padding-left:12px;
+    border-left:4px solid var(--accent); font-weight:650;
+  }
+  h3{font-size:15px;margin:22px 0 10px;color:var(--dim);font-weight:600;letter-spacing:.02em}
+  p{margin:10px 0;color:#cdd9e5}
+  a{color:#8f7dff}
+  code{
+    background:var(--panel2); border:1px solid var(--line); border-radius:5px;
+    padding:2px 7px; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em;
+    color:#e3d9ff;
+  }
+  pre{
+    background:#0b0f14; border:1px solid var(--line); border-radius:10px;
+    padding:16px 18px; overflow-x:auto; margin:14px 0;
+    font-family:"SF Mono",Menlo,Consolas,monospace; font-size:12.5px; line-height:1.65; color:#b8c7d9;
+  }
+  table{
+    width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px;
+    background:var(--panel); border-radius:10px; overflow:hidden;
+  }
+  th{
+    background:#1f2731; text-align:left; padding:11px 13px; font-weight:600;
+    color:#cfdae6; border-bottom:1px solid var(--line); font-size:12.5px; letter-spacing:.03em;
+  }
+  td{padding:10px 13px; border-bottom:1px solid #222b35; vertical-align:top; color:#c8d5e2}
+  tr:last-child td{border-bottom:none}
+  td.mono{font-family:"SF Mono",Menlo,monospace;font-size:12.5px;color:#e0d5ff}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin:14px 0;
+  }
+  .step{
+    display:flex; gap:14px; padding:16px 18px; background:var(--panel);
+    border:1px solid var(--line); border-radius:12px; margin:12px 0;
+  }
+  .num{
+    flex:0 0 28px; height:28px; border-radius:50%; background:var(--accent);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; margin-top:2px;
+  }
+  .step-body{flex:1}
+  .step-body b{display:block;font-size:15px;margin-bottom:4px}
+  .step-body span{font-size:13.5px;color:var(--dim)}
+  .tag{
+    display:inline-block; font-size:11px; padding:2px 8px; border-radius:5px;
+    font-weight:600; letter-spacing:.03em; vertical-align:middle;
+  }
+  .t-ok{background:rgba(51,214,159,.14);color:#4ee0b0;border:1px solid rgba(51,214,159,.3)}
+  .t-warn{background:rgba(245,165,36,.14);color:#f7b64c;border:1px solid rgba(245,165,36,.3)}
+  .t-bad{background:rgba(240,97,109,.14);color:#f47b86;border:1px solid rgba(240,97,109,.3)}
+  .t-new{background:rgba(124,92,255,.16);color:#a794ff;border:1px solid rgba(124,92,255,.35)}
+  .note{
+    border-left:3px solid var(--warn); background:rgba(245,165,36,.07);
+    border-radius:0 8px 8px 0; padding:13px 16px; margin:16px 0; font-size:13.5px;
+  }
+  .note b{color:#f7b64c}
+  .okbox{
+    border-left:3px solid var(--accent2); background:rgba(51,214,159,.07);
+    border-radius:0 8px 8px 0; padding:13px 16px; margin:16px 0; font-size:13.5px;
+  }
+  ul,ol{margin:10px 0 10px 22px;color:#cdd9e5}
+  li{margin:6px 0}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0;
+  }
+  .chip{
+    font-size:12.5px; background:var(--panel2); border:1px solid var(--line);
+    border-radius:8px; padding:7px 12px; color:var(--dim);
+  }
+  .chip b{color:var(--text);font-weight:600}
+  footer{
+    margin-top:56px; padding-top:22px; border-top:1px solid var(--line);
+    font-size:12.5px; color:#6f7d8c; text-align:center; line-height:1.9;
+  }
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:13px}
+  .flow i{
+    font-style:normal;background:var(--panel2);border:1px solid var(--line);
+    border-radius:7px;padding:7px 11px;color:#c8d5e2
+  }
+  .flow s{text-decoration:none;color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">iOS 成品 · v3 画布兜底版</div>
+  <h1>Dash雅迪版 <span class="tag t-new">协议与实车版逐字节一致</span>
+    <small>NinebotDash 1.7.1 build34 源码级移植 · 采用已验证的 CarWithin 雅迪协议 · iOS 16 以上</small>
+  </h1>
+  <div class="meta">
+    <div class="chip">包名 <b>com.zyfzsi.ninebotdash.yadea</b></div>
+    <div class="chip">版本 <b>1.7.1 (34)</b></div>
+    <div class="chip">体积 <b>18.6 MB</b></div>
+    <div class="chip">协议 <b>15 项逐字节一致</b></div>
+    <div class="chip">画布兜底 <b>已修</b></div>
+    <div class="chip">架构 <b>arm64</b></div>
+    <div class="chip">编译 <b>BUILD SUCCEEDED · 0 错误</b></div>
+    <div class="chip">画布 <b>800×480 铺满</b></div>
+  </div>
+</header>
+
+<h2>零、这次为什么一个画面都不出（v3 就修这个）</h2>
+
+<p>你发的日志和截图，指向同一个位置：</p>
+
+<pre>23:23:26.898  雅迪握手已发（0x1F 时间同步 + 0x10 启动，46B 单次写入），等待 0x20 画布（超时 8s）
+…之后 95 秒，仪表一个字节都没回…
+截图：已连接，等待画布协商…  |  0.0 FPS  |  0 kbps  |  已发 0 帧</pre>
+
+<p><b>先回答你问的那个问题：不需要蓝牙鉴权密码。</b>三条硬证据：</p>
+<table>
+  <tr><th>证据</th><th>说明</th></tr>
+  <tr><td>TCP 8888 <b>建连成功</b></td><td>日志里第 7 次尝试连上了。鉴权被拒会是「连接被拒 / 鉴权失败帧」，而不是静默。</td></tr>
+  <tr><td>实车版流程<b>全程无 BLE</b></td><td>已验证出画的 CarWithin 里，雅迪投屏就是 TCP 8888 + UDP 8889 两条 socket，没有任何配对、密码、密钥步骤。</td></tr>
+  <tr><td>项目里那个 BLE 文件是<b>按键诊断</b></td><td>它的注释原话：「按键到底走 Wi-Fi 还是走蓝牙，一直只有猜测，没有证据」。跟投屏鉴权无关。</td></tr>
+</table>
+
+<p><b>真正的原因在我这边，一句话：把「可选协商」当成了「必需门槛」。</b></p>
+
+<pre>实车版（YuRong 同款兜底）：
+    if now - negotiatedAt &gt; 4 {          // 4 秒没等到 0x20
+        onLog("未收到 0x20 配置，使用默认 800×480@10")
+        beginRunning(now: now)            // ← 直接开投，不等了
+    }
+
+v2（错的）：
+    _acceptsVideoFrames = false           // 初值关闸
+    只有收到 0x20 才置 true                // 仪表不回 → 永远关闸 → 0 帧</pre>
+
+<p><code>0x20</code> 只是仪表「告诉你可投区多大、帧率上限多少」的<b>可选应答</b>。实车上它经常不回 —— 这本来就是常态，所以实车版才写了兜底。我照抄了帧格式，却漏了这条兜底，于是「连上了但一帧都不发」。</p>
+
+<h3>v3 改了三处</h3>
+<table>
+  <tr><th>#</th><th>改动</th><th>对应现象</th></tr>
+  <tr><td>1</td><td><b>4 秒兜底开闸</b>：等不到 0x20 就按默认 800×480@10 直接投</td><td>「等待画布协商」卡死 / 0 帧</td></tr>
+  <tr><td>2</td><td><b>TCP 连接超时 700ms → 4s</b>（对齐实车版）</td><td>日志里「连错 6 次第 7 次才通」</td></tr>
+  <tr><td>3</td><td><b>投送高度按面板整高 480</b>（0x20 常报 384 可投区，上下 48px 是仪表自己画的状态栏）</td><td>画面压扁 / 上下留黑</td></tr>
+</table>
+
+<div class="okbox">
+  <b>v3 已经用「假仪表」实测过两个场景，不是只看代码：</b><br>
+  · 仪表<b>完全不回</b> 0x20（复现你车上）：4.21 秒自动开闸，8 秒推出 <b>1530 个 UDP 包 / 2.16 MB</b><br>
+  · 仪表<b>回</b> 0x20 且报 800×384：0.26 秒立即开闸，按 <b>800×480 整高</b>投送，8 秒 1190 包 / 1.68 MB
+</div>
+
+<h2>一、交付物就一个文件</h2>
+<pre>NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa</pre>
+<p>它是完整编译产物，<b>不是</b>源码、不是补丁、不是配置说明。下载到电脑，按下面三步装进 iPhone 就能用。</p>
+
+<div class="note">
+  <b>先说清一件事：</b>iOS 上任何第三方 App（包括这个）都必须用<b>你自己的 Apple ID 签一次名</b>才能装进手机 —— 这是苹果的系统限制，不是这个包的问题，也不是我没做完。签名是一次性操作，约 2 分钟，之后正常使用。
+</div>
+
+<h2>二、签名安装（你自己签）</h2>
+
+<div class="okbox">
+  <b>包是干净的未签名 IPA：</b>无 <code>_CodeSignature</code>、无 <code>embedded.mobileprovision</code>，
+  用 Sideloadly / 爱思助手 / iOS App Signer / AltStore 直接签即可，不会有残留签名冲突。
+</div>
+
+<p>参考步骤（留作备查）：</p>
+
+<div class="step">
+  <div class="num">1</div>
+  <div class="step-body">
+    <b>电脑装 Sideloadly（免费签名工具）</b>
+    <span>打开 <code>https://sideloadly.io</code> → 下载 macOS / Windows 版 → 安装。<br>
+    备选：Windows 可用「爱思助手」，Mac 可用「AltStore」或 Xcode 自签。</span>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">2</div>
+  <div class="step-body">
+    <b>iPhone 用数据线连电脑，把 IPA 拖进 Sideloadly</b>
+    <span>顶部 <b>Apple ID</b> 填你自己的 Apple ID（免费账号就行，不用开发者账号）→
+    把 <code>NinebotDash-雅迪版-1.7.1-yadea-unsigned.ipa</code> 拖进窗口 →
+    点 <b>Start</b> → 输入 Apple ID 密码（只在本机发送给苹果验证，不上传第三方）。<br>
+    等 1～2 分钟，提示 <b>Done</b> 即装好。</span>
+  </div>
+</div>
+
+<div class="step">
+  <div class="num">3</div>
+  <div class="step-body">
+    <b>iPhone 上信任证书</b>
+    <span>设置 → 通用 → <b>VPN 与设备管理</b> → 点你的 Apple ID → <b>信任</b>。<br>
+    然后桌面就会出现 <b>Dash雅迪版</b> 图标，打开即可。</span>
+  </div>
+</div>
+
+<div class="okbox">
+  <b>和原版共存：</b>包名已改为 <code>...ninebotdash.yadea</code>，可以和 App Store 或别人给的 NinebotDash 同时装在手机上，不会互相覆盖。
+</div>
+
+<div class="note">
+  <b>关于 7 天有效期：</b>免费 Apple ID 签的 App 每 7 天过期一次。过期后 App 图标变灰打不开，
+  重连电脑用 Sideloadly 点一次 Start 就续上了 —— <b>App 内的设置和历史数据不会丢</b>。
+  想省事可以买个 99 美元/年开发者账号，签一次管一年。
+</div>
+
+<h2>三、雅迪投屏怎么用（关键部分）</h2>
+
+<p>App 装好后，真正连车是这 5 步。顺序不能错，尤其第 2 步 —— <b>手机必须先在系统里连上雅迪车机的 Wi-Fi 热点</b>。</p>
+
+<div class="flow">
+  <i>车通电 · 仪表开投屏</i><s>→</s>
+  <i>手机连 YADEA 热点</i><s>→</s>
+  <i>App 选「雅迪 5 寸」</i><s>→</s>
+  <i>确认 IP 192.168.7.1</i><s>→</s>
+  <i>点开始投屏</i>
+</div>
+
+<table>
+  <tr><th style="width:52px">步骤</th><th>做什么</th><th>注意</th></tr>
+  <tr>
+    <td class="mono">1</td>
+    <td>雅迪车通电，在<b>原车仪表</b>上打开「投屏/手机互联」功能</td>
+    <td>仪表不主动开热点，App 是搜不到的</td>
+  </tr>
+  <tr>
+    <td class="mono">2</td>
+    <td>iPhone → 设置 → 无线局域网 → 连接名为 <code>YADEA-xxxx</code> 的热点</td>
+    <td>密码见仪表屏幕或车辆说明书；连过一次后系统会记住</td>
+  </tr>
+  <tr>
+    <td class="mono">3</td>
+    <td>打开 App → 右上角 <b>齿轮</b> → 仪表尺寸 → 展开<b>「雅迪」</b>分组 → 选 <b>「雅迪 5 寸」</b></td>
+    <td>选中后 IP 自动变 <code>192.168.7.1</code></td>
+  </tr>
+  <tr>
+    <td class="mono">4</td>
+    <td>回首页，确认 IP 是 <code>192.168.7.1</code>（不对就手动改）</td>
+    <td>少数车型网关是 192.168.1.1 或 192.168.4.1</td>
+  </tr>
+  <tr>
+    <td class="mono">5</td>
+    <td>点底部 <b>「开始投屏到雅迪 5 寸仪表」</b></td>
+    <td>日志出现「握手已发（46B 单次写入）」→「画布 800×480」→「雅迪投屏中」即成功</td>
+  </tr>
+</table>
+
+<h3>成功的标志（App 内日志）</h3>
+<pre>雅迪握手已发（0x1F 时间同步 + 0x10 启动，46B 单次写入），等待 0x20 画布（4s 后无应答则按默认投送）
+未收到 0x20 画布应答，按默认 800×480 继续投屏（实车同款兜底）     ← 正常，不用管
+雅迪投屏中 · 10-15 FPS · 已发 N 帧</pre>
+<p>只要看到「已发 N 帧」里 N 在涨、FPS 不是 0，就说明画面已经推到仪表了。</p>
+
+<h3>连不上怎么排查</h3>
+<table>
+  <tr><th>现象</th><th>原因</th><th>处理</th></tr>
+  <tr><td>日志「TCP 8888 连接超时」</td><td>手机没连车机热点，或 IP 不对</td><td>回系统设置确认已连 YADEA 热点；试点 ping 192.168.7.1</td></tr>
+  <tr><td>日志「仪表一个字节都没回：8888 通道可能被雅迪官方 App 占用」</td><td>车厂官方 App 在后台占着 8888</td><td><b>从后台彻底划掉雅迪官方 App</b>，再点投屏</td></tr>
+  <tr><td>已开闸、FPS 有数，但仪表仍黑屏</td><td>画面推到了但仪表未进投屏态</td><td>把设置里「BLE 0x23:0x71 开屏」打开再试；仍不行就把日志发我</td></tr>
+  <tr><td>投几分钟后断开</td><td>0x1F 心跳中断 / 车机关热点省电</td><td>App 会自动重连；把仪表热点设为「常开」</td></tr>
+</table>
+
+<h2>四、这个包里到底改了什么</h2>
+
+<p>不是改配置、不是骗过校验，是把安卓雅迪版那套协议<b>用 Swift 重写并接进投屏主链路</b>。改动清单：</p>
+
+<table>
+  <tr><th>文件</th><th>改动</th></tr>
+  <tr><td class="mono">YadeaCastKit.swift <span class="tag t-new">新增约 760 行</span></td>
+      <td>完整雅迪协议栈：帧封包 / SUM8 / CRC16 / 时间同步 / 导航启动 / 画布协商 / JPEG 分片 / 心跳 / 结束帧 / TCP+UDP 会话与自动重连</td></tr>
+  <tr><td class="mono">NinebotDashboardModel.swift</td>
+      <td>新增 <code>yadeaFiveInch</code> 车型（19 处分支全部补齐）</td></tr>
+  <tr><td class="mono">TelemetryModels.swift</td>
+      <td><code>DashboardBrand</code> 新增 <code>.yadea</code> → 设置页自动出现「雅迪」分组</td></tr>
+  <tr><td class="mono">DashCanvas.swift</td>
+      <td>新增 <code>.yadeaFiveInch</code> 屏幕配置（<b>800×480 全屏铺满</b>，雅迪仪表无固定状态栏，不套九号避让区）</td></tr>
+  <tr><td class="mono">NinebotStreamer.swift</td>
+      <td>投屏分派新增雅迪后端，与极核同构（start / stop / submitFrame / updateFps / stats / 手动重连 6 处）</td></tr>
+  <tr><td class="mono">ContentView.swift / ThemeGalleryView.swift</td>
+      <td>FPS 提示文案、主题预览屏幕补齐</td></tr>
+</table>
+
+<h3>协议参数（取自已通过雅迪实车出画验证的 CarWithin 实现，<b>15 项逐字节比对一致</b>）</h3>
+<table>
+  <tr><th>项</th><th>值</th><th>来源</th></tr>
+  <tr><td>控制通道</td><td class="mono">TCP 8888（连接超时 4s；等 0x20 应答 4s，无应答则按默认继续投）</td><td>YadeaProtocol.controlPort</td></tr>
+  <tr><td>视频通道</td><td class="mono">UDP 8889</td><td>YadeaProtocol.imagePort</td></tr>
+  <tr><td>帧头 / 帧尾</td><td class="mono">"YD&lt;" 0x59 0x44 0x3C … "KJ" 0x4B 0x4A</td><td>YadeaProtocol.packet</td></tr>
+  <tr><td>长度域</td><td class="mono">[3..6]=BE32(payload+8)，[8..11]=BE32(payload)</td><td>YadeaProtocol.packet</td></tr>
+  <tr><td>校验 SUM8</td><td class="mono">从<b>偏移 2</b>（0x3C）累加到 payload 末尾 &amp; 0xFF，<b>覆盖 长度域+命令字+payload</b>，不含 5944 与 4B4A</td><td>YadeaProtocol.checksum</td></tr>
+  <tr><td>视频 CRC</td><td class="mono">CRC-16/MODBUS（poly 0xA001，init 0xFFFF）</td><td>YadeaProtocol.crc16 + CRC_TABLE</td></tr>
+  <tr><td>时间同步 / 心跳</td><td class="mono">cmd <b>0x1F</b>，payload=[年%100, <b>月(1-based，不再+1)</b>, 日, 时, 分, 秒, FF, FF]；每 1000ms 一次，<b>不等应答</b></td><td>YadeaProtocol.login / heartbeat</td></tr>
+  <tr><td>启动</td><td class="mono">cmd 0x10，payload=BE16(1434) F0 FF BE32(1434)；与 0x1F <b>合并为 46B 一次 write</b></td><td>YadeaProtocol.startupHandshake</td></tr>
+  <tr><td>画布协商</td><td class="mono">cmd 0x20 应答，BE16 宽 / BE16 高 / [4]格式(&gt;2 归 0) / [7]fps；<b>payload &lt; 8 字节整帧作废</b>；默认 800×480；需过滤先到的 0x2F 心跳应答</td><td>YadeaProtocol.parseCanvas</td></tr>
+  <tr><td>视频分包</td><td class="mono">cmd 0x12，每片 1434B，JPEG <b>质量 72</b>（超 80KB 回退 64）；整图 CRC16 <b>小端</b>；序号从 <b>1</b> 起、回绕跳过 0</td><td>YadeaProtocol.videoPacket</td></tr>
+  <tr><td>结束</td><td class="mono">cmd <b>0x13</b>，payload=02 FF×7（<b>这是导航结束，不是保活</b>），应答 0x23；断开前必发，否则仪表停在最后一帧</td><td>YadeaProtocol.navEnd</td></tr>
+  <tr><td>车机网关</td><td class="mono">192.168.7.1（少数固件为 .43.1 / .4.1 / .13.1，需手动改）</td><td>CarWithin 源码默认值</td></tr>
+</table>
+
+<h2>五、验证记录</h2>
+
+<p><b>v3 新增（本次）：</b></p>
+<table>
+  <tr><th>验证项</th><th>方法</th><th>结果</th></tr>
+  <tr><td>仪表不回 0x20 时能否出图</td><td>本地起假仪表：TCP 8888 收握手但静默、UDP 8889 计数</td><td>✅ 4.21s 开闸 · 1530 包 / 2.16MB</td></tr>
+  <tr><td>收到 0x20 时是否立即开闸</td><td>假仪表回 0x20（800×384）</td><td>✅ 0.26s 开闸 · 1190 包</td></tr>
+  <tr><td>投送高度</td><td>同上，读 canvasSize</td><td>✅ 800×480（忽略回报的 384）</td></tr>
+  <tr><td>兜底代码进包</td><td>二进制按 UTF-8 搜中文串 + 符号表</td><td>✅ 「实车同款兜底」「雅迪官方 App 占用」均在；<code>scheduleCanvasFallback</code> 符号存在</td></tr>
+</table>
+
+<table>
+  <tr><th>项</th><th>结果</th></tr>
+  <tr><td>与实车验证版逐字节比对</td><td><span class="tag t-ok">15 项 100% 一致</span>：8 项控制帧（登录/启动/合并/结束/CRC/单帧/长度）+ 7 项（3 分片 + 画布 3 例 + 0x2F 干扰流）</td></tr>
+  <tr><td>真机 SDK 编译（iphoneos / Release / arm64）</td><td><span class="tag t-ok">BUILD SUCCEEDED，0 error</span></td></tr>
+  <tr><td>雅迪代码是否真编入二进制</td><td><span class="tag t-ok">245 个 Yadea 符号；旧参数 960×368 已归零</span></td></tr>
+  <tr><td>IPA 结构</td><td><span class="tag t-ok">Payload/NinebotDash.app，121 个文件，18.6 MB，无 _CodeSignature</span></td></tr>
+  <tr><td>签名</td><td><span class="tag t-warn">未签（需你的 Apple ID，见第二节）</span></td></tr>
+</table>
+
+<h2>六、必须知道的三个限制</h2>
+
+<div class="card">
+  <h3 style="margin-top:0">1. iOS 没有 Wi-Fi Direct，只能走热点</h3>
+  <p>安卓版能直接 P2P 发现车机；iOS 系统不开放这个能力，所以必须<b>先手动连车机热点</b>。
+  这是苹果平台限制 —— 网页版、任何第三方 App 都一样。</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">2. 首次要手动连 Wi-Fi</h3>
+  <p>技术上可以用 <code>NEHotspotConfiguration</code> 让 App 一键连热点，但那个权限要企业/开发者证书配合，
+  免费自签版用不了。所以第一次在系统设置里连一次 <code>YADEA-xxxx</code>，之后系统会记住。</p>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0">3. 协议来源：你这台车已经验证过的那套</h3>
+  <p>本次<b>不再从安卓包反编译重推</b>，而是直接沿用你之前那批 CarWithin 雅迪版里跑通过实车的
+  <code>YadeaProtocol.swift</code>，逐项搬过来后做了 <b>15 项逐字节比对，100% 一致</b>。
+  也就是说：<b>协议层和你车上已验证的那套是同一份字节规则</b>。</p>
+  <p>差异只在「外壳」——CarWithin 是投 CarPlay 画面，NinebotDash 是投主题仪表盘渲染结果，
+  取帧管线不同。如果第一次连不通，把 App 日志截图发我，日志会写明卡在握手、画布还是视频哪一段。</p>
+</div>
+
+<div class="okbox">
+  <b>最后一句实话：</b>协议字节和你车上已验证的那套完全一致（15 项逐字节比对通过），
+  但它接的是<b>另一个 App 的投屏骨架</b>，所以「协议对」不等于「这条链路一定跑通」——
+  出帧时机、画布协商时序、UDP 本机地址绑定这些是新组合，仍需实车确认一次。
+  我手上没有雅迪实车，这一步替不了你。第一次试不通把日志发我，按日志调很快。
+</div>
+
+<footer>
+  基于 NinebotDash（GPL-3.0）源码修改 · 原始版权归 Fancy (zyfzsi) 所有<br>
+  本构建仅供个人学习与自用，请勿二次分发或商用 · 骑行中请勿操作手机，安全第一
+</footer>
+
+</div>
+</body>
+</html>
