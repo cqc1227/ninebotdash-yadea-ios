@@ -10,8 +10,14 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| [`dist/NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa`](dist/NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa) | 当前版本，18.5 MB，arm64 |
-| [Releases](../../releases) | 同一文件的分版本发布页，便于直接下载 |
+| [`dist/NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa`](dist/NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa) | 当前版本，18.5 MB，arm64，仓库内直存 |
+| [Release v3](https://github.com/cqc1227/ninebotdash-yadea-ios/releases/tag/v3) | 同版本发布页，提供直链下载 |
+
+直链下载（无需登录）：
+
+```
+https://github.com/cqc1227/ninebotdash-yadea-ios/releases/download/v3/NinebotDash-Yadea-v3-canvas-fallback-unsigned.ipa
+```
 
 ```
 大小    18,571,589 字节（约 17.7 MiB）
