@@ -3,32 +3,35 @@
 把开源 iOS 仪表壳 [NinebotDash](https://github.com/zyfzsi/NinebotDash)（GPL-3.0）适配九号之外的**雅迪电动车**车机投屏协议，让 iPhone 也能把仪表画面投到雅迪车机屏上。
 
 - Bundle ID：`com.zyfzsi.ninebotdash.yadea`（可与原版 NinebotDash 共存）
-- 面板规格：800 × 480（5 寸）
+- 面板规格：**4.3 / 5 / 6 / 7 寸六套**（4.3 与 6 寸各分新老款）
 - 状态：**未签名 IPA**，需自行用证书/描述文件重签后安装
 
-## 下载
+## 下载（当前 v5）
 
 | 文件 | 说明 |
 | --- | --- |
-| [`dist/NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa`](dist/NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa) | 当前版本，18.5 MB，arm64，仓库内直存 |
-| [Release v3](https://github.com/cqc1227/ninebotdash-yadea-ios/releases/tag/v3) | 同版本发布页，提供直链下载 |
+| [`dist/NinebotDash-雅迪版-v5-折叠面板-unsigned.ipa`](dist/NinebotDash-雅迪版-v5-折叠面板-unsigned.ipa) | 当前版本，17.7 MiB，arm64，iOS 16.0+ |
+| [Release v5](https://github.com/cqc1227/ninebotdash-yadea-ios/releases/tag/v5) | 同版本发布页，提供直链下载 |
 
-直链下载（无需登录）：
-
-```
-https://github.com/cqc1227/ninebotdash-yadea-ios/releases/download/v3/NinebotDash-Yadea-v3-canvas-fallback-unsigned.ipa
-```
+直链下载（无需登录，推荐分享给群友）：
 
 ```
-大小    18,571,589 字节（约 17.7 MiB）
-SHA-256 1b6c3290708a6619d2d325d07106556834fc598d4d9aab26ab53f1556e8eeeae
+https://github.com/cqc1227/ninebotdash-yadea-ios/releases/download/v5/NinebotDash-Yadea-v5-fold-panel-unsigned.ipa
+```
+
+```
+版本    1.7.3 (36)
+大小    18,608,445 字节（约 17.7 MiB）
+SHA-256 ad5aa72d3932529d9510fe63af53ad3dc8fb96cc22b7917de5a3645de5d11a9f
 ```
 
 下载后建议校验：
 
 ```bash
-shasum -a 256 NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa
+shasum -a 256 NinebotDash-雅迪版-v5-折叠面板-unsigned.ipa
 ```
+
+> 旧版本（v3 / v4）仍保留在 [Releases](https://github.com/cqc1227/ninebotdash-yadea-ios/releases) 里，但**不建议使用**：v4 之前的屏幕选择是 12 项长列表，v3 只支持 5 寸。
 
 ## 安装（需自签）
 
@@ -37,14 +40,29 @@ shasum -a 256 NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa
 1. **重签后安装**（推荐）：用 iOS App Signer / Sideloadly / TrollStore 等工具，配自己的开发者证书重签，再通过 Xcode、Apple Configurator 或 AltStore 装入。
 2. **越狱/TrollStore 设备**：可直接安装未签名包（视系统版本而定）。
 
-首次启动后需要在 App 内选择面板「雅迪 5 寸」，并填写车机地址（默认 `192.168.7.1`）。
-
 ## 使用要点
 
 1. 手机 **手动连接车机热点**（SSID 形如 `YADEA*`）。iOS 不支持 Wi-Fi Direct/P2P，必须走普通 Wi-Fi 连接。
-2. App 内选择车型面板「雅迪 5 寸」，确认目标 IP 为 `192.168.7.1`。
-3. 车机进入投屏/导航界面后，App 开始推流；画面应出现在车机屏上。
-4. 详细图文步骤见 [`docs/安装与使用指南.html`](docs/安装与使用指南.html)。
+2. App 内选面板：底部「开始投屏到雅迪 X 寸仪表」按钮上方会显示当前面板；点顶部屏幕胶囊（或设置 → 仪表尺寸）打开选择面板，**展开「雅迪」分组**按车型选：
+   `4.3" 老款` / `4.3" 新款` / `5"` / `6" 老款` / `6" 新款` / `7"`
+3. 车机地址保持默认 `192.168.7.1`。
+4. 车机进入导航/投屏界面后，点底部按钮开始推流；画面应出现在车机屏上。
+5. 详细图文步骤见 [`docs/安装与使用指南.html`](docs/安装与使用指南.html)。
+
+![屏幕选择面板](docs/截图-屏幕选择面板.png)
+
+## 面板参数（全部来自 CarWithin 实车验证预设）
+
+| App 内选项 | 推流分辨率 | JPEG 上限 | CarWithin 来源 |
+| --- | --- | --- | --- |
+| 雅迪 4.3 寸 老款 | 960×384 | 128 KB | `yadea-legacy.43` |
+| 雅迪 4.3 寸 新款 | 480×272 | 80 KB | `yadea-dashboard.four-three` |
+| 雅迪 5 寸 | 800×480 | 80 KB | `yadea-dashboard.five` |
+| 雅迪 6 寸 老款 | 1200×460 | 128 KB | `yadea-legacy.six` |
+| 雅迪 6 寸 新款 | 1280×640 | 80 KB | `yadea-dashboard.six` |
+| 雅迪 7 寸 | 1024×600 | 80 KB | `yadea-dashboard.seven` |
+
+**关键设计**：推流分辨率按面板配置**固定**，车机 `0x20` 回报的画布尺寸只做日志对照。因为回报值是「中间可投区」（如 5 寸回 800×384），照它推流会把画面裁掉。
 
 ## 协议实现要点
 
@@ -54,7 +72,7 @@ shasum -a 256 NinebotDash-雅迪版-v3-画布兜底-unsigned.ipa
 帧结构  "YD<" (59 44 3C) | BE32(payload+8) | cmd(1) | BE32(payloadLen) | payload | SUM8 | "KJ" (4B 4A)
 校验    SUM8：从偏移 2 起累加到 payload 末字节（不是只算 payload）
 CRC     CRC-16/MODBUS，多项式 0xA001，初值 0xFFFF
-分片    1434 字节；JPEG 质量 72（>80KB 回退 64）；画布默认 800×480
+分片    1434 字节；JPEG 质量 72（超上限回退 64）
 ```
 
 命令字：
@@ -74,14 +92,17 @@ CRC     CRC-16/MODBUS，多项式 0xA001，初值 0xFFFF
 | --- | --- | --- |
 | v1 | 废弃 | 协议 6 处硬错误（SUM8 范围只算 payload 致车机拒帧、面板误设 960×368、`0x13` 误当保活、心跳误用等） |
 | v2 | 废弃 | 连上但 0 帧：`acceptsVideoFrames` 初值 false，只在收到 `0x20` 才开闸，实车不回画布应答就永远不推流 |
-| **v3** | **当前** | 修正全部协议错误；新增画布协商 4 秒兜底开闸；TCP 超时 700ms → 4s；投送高度按面板整高 480 |
+| v3 | 历史 | 修正全部协议错误；新增画布协商 4 秒兜底开闸；TCP 超时 700ms → 4s。仅 5 寸 |
+| v4 | 历史 | 支持 4.3/5/6/7 六套面板；推流分辨率改为按面板固定，不再跟随 `0x20` 回报 |
+| **v5** | **当前** | 屏幕选择从 12 项长列表改为分组弹出面板，**雅迪 6 套折叠**（4.3老 → 4.3新 → 5 → 6老 → 6新 → 7）；设置页同步折叠。协议层零改动 |
 
 ## 已知限制
 
-- 不需要蓝牙鉴权：TCP 建连成功即说明未被拒，实车投屏全程无 BLE 参与（仓库参照实现的 BLE 仅用于按键诊断）。
-- iOS 无法建立 Wi-Fi Direct，车机热点必须由系统 Wi-Fi 手动连接；切换到车机 Wi-Fi 后手机将短暂断网。
-- 车机若不回 `0x20` 画布应答，v3 会在 4 秒后按 800×480 兜底推流；若画面比例异常，检查面板是否选对。
-- 不同雅迪车型/车机固件的画布尺寸与 UDP 端口可能不同，需按实车日志调整。
+- 不需要蓝牙鉴权：TCP 建连成功即说明未被拒，实车投屏全程无 BLE 参与（参照实现里的 BLE 仅用于按键诊断）。
+- iOS 无法建立 Wi-Fi Direct，车机热点必须由系统 Wi-Fi 手动连接；连上车机 Wi-Fi 后手机将短暂断网（这是正常的，投屏走局域网）。
+- **面板必须选对**：选错尺寸不会 0 帧，但画面会拉伸或被裁。画面比例不对先回来检查面板。
+- 车机若不回 `0x20` 画布应答，会在 4 秒兜底后按所选面板尺寸推流。
+- 不同车型/固件的 UDP 端口可能不同（默认 8889），需按实车日志调整。
 
 ## 致谢与许可
 
