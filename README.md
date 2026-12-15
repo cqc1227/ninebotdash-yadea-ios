@@ -6,32 +6,32 @@
 - 面板规格：**4.3 / 5 / 6 / 7 寸六套**（4.3 与 6 寸各分新老款）
 - 状态：**未签名 IPA**，需自行用证书/描述文件重签后安装
 
-## 下载（当前 v5）
+## 下载（当前 v6）
 
 | 文件 | 说明 |
 | --- | --- |
-| [`dist/NinebotDash-雅迪版-v5-折叠面板-unsigned.ipa`](dist/NinebotDash-雅迪版-v5-折叠面板-unsigned.ipa) | 当前版本，17.7 MiB，arm64，iOS 16.0+ |
-| [Release v5](https://github.com/cqc1227/ninebotdash-yadea-ios/releases/tag/v5) | 同版本发布页，提供直链下载 |
+| [`dist/NinebotDash-雅迪版-v6-设置修复-unsigned.ipa`](dist/NinebotDash-雅迪版-v6-设置修复-unsigned.ipa) | 当前版本，17.8 MiB，arm64，iOS 16.0+ |
+| [Release v6](https://github.com/cqc1227/ninebotdash-yadea-ios/releases/tag/v6) | 同版本发布页，提供直链下载 |
 
 直链下载（无需登录，推荐分享给群友）：
 
 ```
-https://github.com/cqc1227/ninebotdash-yadea-ios/releases/download/v5/NinebotDash-Yadea-v5-fold-panel-unsigned.ipa
+https://github.com/cqc1227/ninebotdash-yadea-ios/releases/download/v6/NinebotDash-Yadea-v6-settings-fix-unsigned.ipa
 ```
 
 ```
-版本    1.7.3 (36)
-大小    18,608,445 字节（约 17.7 MiB）
-SHA-256 ad5aa72d3932529d9510fe63af53ad3dc8fb96cc22b7917de5a3645de5d11a9f
+版本    1.7.4 (37)
+大小    18,631,197 字节（约 17.8 MiB）
+SHA-256 fa9f6dd0398652fc64fd787011ebe210d3095de1a8eb590410912ec16385fde9
 ```
 
 下载后建议校验：
 
 ```bash
-shasum -a 256 NinebotDash-雅迪版-v5-折叠面板-unsigned.ipa
+shasum -a 256 NinebotDash-雅迪版-v6-设置修复-unsigned.ipa
 ```
 
-> 旧版本（v3 / v4）仍保留在 [Releases](https://github.com/cqc1227/ninebotdash-yadea-ios/releases) 里，但**不建议使用**：v4 之前的屏幕选择是 12 项长列表，v3 只支持 5 寸。
+> 旧版本（v3–v5）仍保留在 [Releases](https://github.com/cqc1227/ninebotdash-yadea-ios/releases) 里，但**不建议使用**：v5 及之前设置页的「雅迪」是原生嵌套菜单，iOS 16 上点不开；v3 只支持 5 寸。
 
 ## 安装（需自签）
 
@@ -94,7 +94,8 @@ CRC     CRC-16/MODBUS，多项式 0xA001，初值 0xFFFF
 | v2 | 废弃 | 连上但 0 帧：`acceptsVideoFrames` 初值 false，只在收到 `0x20` 才开闸，实车不回画布应答就永远不推流 |
 | v3 | 历史 | 修正全部协议错误；新增画布协商 4 秒兜底开闸；TCP 超时 700ms → 4s。仅 5 寸 |
 | v4 | 历史 | 支持 4.3/5/6/7 六套面板；推流分辨率改为按面板固定，不再跟随 `0x20` 回报 |
-| **v5** | **当前** | 屏幕选择从 12 项长列表改为分组弹出面板，**雅迪 6 套折叠**（4.3老 → 4.3新 → 5 → 6老 → 6新 → 7）；设置页同步折叠。协议层零改动 |
+| v5 | 历史 | 屏幕选择从 12 项长列表改为分组弹出面板，**雅迪 6 套折叠**（4.3老 → 4.3新 → 5 → 6老 → 6新 → 7）；设置页同步折叠。协议层零改动 |
+| **v6** | **当前** | 修复设置页「仪表尺寸」里雅迪子菜单点不开（iOS 16 原生嵌套 Menu 不展开）：设置页改为与画廊页一致的弹出选择面板，分组卡片 + 雅迪折叠展开。协议层零改动 |
 
 ## 已知限制
 
